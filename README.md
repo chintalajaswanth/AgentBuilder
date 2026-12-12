@@ -108,6 +108,10 @@ An answer that says nothing ("idk", "not sure") is recorded as vague rather than
 - **Location granularity is Adzuna's.** "Texas" and "Austin, TX" are not the same search, and the agent can only widen what the API resolves.
 - **One process, one run.** State lives in memory, so a paused run does not survive restarting the process.
 
+## Data and attribution
+
+Job postings come from the [Adzuna API](https://developer.adzuna.com/). Market data and all analysis are my own; Adzuna provides the postings only. This project was built to evaluate the API's data for a technical assessment, which is what Adzuna's free developer key covers — commercial use needs a licence from them.
+
 ## Tests
 
 ```bash
