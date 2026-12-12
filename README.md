@@ -22,7 +22,10 @@ cp .env.example .env            # then fill it in
 | `ADZUNA_APP_ID`, `ADZUNA_APP_KEY` | Free key at developer.adzuna.com |
 | `GOOGLE_API_KEY` | Free key at aistudio.google.com |
 
-`GEMINI_MODEL` defaults to `gemini-2.5-flash`. The two `*_MIN_INTERVAL_SECONDS` settings space out calls so the free tiers are not tripped; leave them alone unless you are on a paid plan.
+`GEMINI_MODEL` defaults to `gemini-3.5-flash`. On the free tier one model serves about 20
+requests a day and one run costs 8-10 of them, so a day is roughly two runs; the two
+`*_MIN_INTERVAL_SECONDS` settings space out calls so the limits are not tripped mid-run. Leave
+them alone unless you are on a paid plan.
 
 ## Run
 
@@ -31,13 +34,23 @@ python run.py "Data Analyst, Bangalore" --out samples/clear_run
 python run.py "Engineer, Texas" --out samples/ambiguous_run
 ```
 
-If the request is ambiguous the agent prints its questions and waits for one line of input, then resumes from the same point. For an unattended run, pass the answers up front:
+If the request is ambiguous the agent prints its questions and waits for one line of input, then
+resumes from the same point. For an unattended run, pass the answers up front:
 
 ```bash
-python run.py "Engineer, Texas" --answers "software engineering" "Austin" --out samples/ambiguous_run
+python run.py "Engineer, Texas" \
+  --answers "Mid-level, about 3-5 years, backend-leaning. Austin, would also look at Dallas." \
+  --out samples/ambiguous_run
 ```
 
-Each run writes `brief.json` and `brief.md` into the `--out` directory. The two runs in `samples/` are produced by the two commands above.
+Each run writes three files into the `--out` directory:
+
+- `brief.json` / `brief.md` — the brief itself
+- `trace.json` — the parsed request, the search plan, every posting id fetched (without the
+  description text), the per-batch findings and the computed analysis, so any number in the brief
+  can be checked against the postings it came from
+
+The two runs in `samples/` are produced by the two commands above.
 
 ## The graph
 
@@ -57,7 +70,7 @@ intake ─┬─ clear ───────────────────
 | `broaden_search` | Widens titles, location and date window; at most twice |
 | `analyse_batches` | One structured extraction call per batch of 40 postings |
 | `merge_analysis` | Pure Python: demand, pay and skill numbers |
-| `write_brief` | Prose from the model, evidence and verdicts from Python |
+| `write_brief` | Prose from the model, evidence and verdicts from Python; if the model cannot be reached, Python writes plain prose from the same facts |
 
 Two routing decisions are conditional edges in the graph: `route_after_intake` (clarify or skip) and `route_after_fetch` (analyse or broaden). Clarification is capped at two rounds inside `intake`, so the ask loop cannot spin.
 
@@ -86,9 +99,9 @@ Two routing decisions are conditional edges in the graph: `route_after_intake` (
 The model labels and extracts. Python does every addition. A figure in the brief can therefore be traced back to a set of posting ids, and no number in the brief is generated.
 
 - **Demand** counts only postings the model marked relevant, and reports how many were fetched alongside.
-- **Pay** uses postings that disclose salary. Adzuna also returns predicted salaries for postings that disclose nothing; those are counted separately, and only folded into the band when fewer than 10 postings disclose pay — which the brief then says. Hourly and monthly figures are annualised, and a figure outside a plausible annual range is dropped rather than averaged in.
-- **Skills** are counted once per posting, with spelling variants merged through an alias table the model returns plus a small built-in table.
-- **Confidence** is a threshold, not an opinion: High needs 30+ postings and 50%+ coverage of the relevant pool, Medium needs 10+ and 25%+, anything less is Low.
+- **Pay** uses postings that disclose salary. Adzuna also returns predicted salaries for postings that disclose nothing; those are counted separately, and only folded into the band when fewer than 10 postings disclose pay — which the band then says, figure and all. Hourly and monthly figures are annualised, and a figure outside a plausible annual range is dropped rather than averaged in. When every usable figure lands on one value the band says "a single usable pay figure" instead of printing it as a range.
+- **Skills** are counted once per posting. Spelling variants merge through an alias table the model returns plus a small built-in one; the built-in table carries the industry spelling ("Power BI", "PostgreSQL") and wins, so a lower-case variant in a posting cannot degrade the brief.
+- **Confidence** is a threshold, not an opinion: High needs 30+ postings and 50%+ coverage, Medium needs 10+ and 25%+, anything less is Low. Coverage means the relevant denominator for that area — fetched-to-relevant for demand, disclosure share for pay, extraction share for skills. Two insights on the same area get numbered labels so no two headings collide.
 - **Outlook** is a threshold over demand-side signals only: under 15 relevant postings is Hard to fill, 60+ or a top-5 employer share of 40%+ is Competitive, and Favourable additionally needs at least 25% of postings to disclose pay.
 - **Number guard**: any figure the model writes in the prose that the facts block does not support is flagged, the draft is retried once, and if it survives, the warning lands in run notes.
 
@@ -96,15 +109,17 @@ The model labels and extracts. Python does every addition. A figure in the brief
 
 `ask_user` calls `interrupt()` with the questions. The graph stops, and `run.py` prints the payload and reads one line. It then calls `invoke(Command(resume=answer))` on the same `thread_id`, so the checkpointer replays the paused run with the answer added. `MemorySaver` is enough for a single process; the serializer is restricted to this project's own models.
 
-An answer that says nothing ("idk", "not sure") is recorded as vague rather than treated as an answer, and the agent picks an interpretation instead of asking forever.
+An answer that says nothing ("idk", "not sure") is recorded as vague rather than treated as an answer, and the agent picks an interpretation instead of asking forever. `intake` also drops any question it already asked, so a second round only ever contains something new — if the model asks the same thing twice, the agent proceeds and records the assumption instead of spending the round.
 
 ## Known limitations
 
+Measured on live runs rather than guessed, which is why some of them name a number:
+
 - **No supply-side data.** The API says nothing about candidate availability, so "plenty of talent" is inferred from how crowded the market looks, not measured.
-- **Pay coverage varies by market.** Indian postings in particular disclose salary rarely, so the band there is often built on predicted values or not available at all.
-- **Relevance is a model judgement.** A posting that reads like the role but is not the role can still be counted.
+- **Pay disclosure is poor, and it is worse in some markets than others.** In a Bangalore "Data Analyst" run, 4 of the first 50 postings carried any pay figure and only 2 of the 27 relevant ones were usable, so the band was Adzuna's prediction, not the market's price. A Texas run was better at 21%. Where the evidence is that thin the brief says so rather than quoting a confident range.
+- **Relevance is a model judgement.** A posting that reads like the role but is not the role can still be counted — and the reverse: only 14 of 63 postings came back relevant for "Engineer, Texas" even after the role was narrowed, because the title alone matches several jobs.
 - **Pay period is inferred from text.** The API's salary fields carry no period, so a posting that states neither hourly nor annual can be misread; implausible figures are dropped, not corrected.
-- **Batching is sequential.** With the free tier's requests-per-minute ceiling, parallel batches would only queue, so the `Send` API is deliberately not used.
+- **The free tier bounds a run more than the code does.** Roughly 20 model requests a day per model against 8-10 per run, so two runs is a day. Batching is sequential for the same reason: with a requests-per-minute ceiling, parallel batches would only queue, so the `Send` API is deliberately not used. If the model is unreachable when the brief is being written, the run keeps its computed numbers and writes the prose in Python, and says that is what happened.
 - **Location granularity is Adzuna's.** "Texas" and "Austin, TX" are not the same search, and the agent can only widen what the API resolves.
 - **One process, one run.** State lives in memory, so a paused run does not survive restarting the process.
 
@@ -119,7 +134,10 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-21 tests cover the deterministic core — dedupe, percentiles, pay rules, skill merging, confidence and outlook thresholds, the number guard, plan repair, routing, and the pause and resume of `ask_user`. None of them need an API key.
+28 tests cover the deterministic core — dedupe, percentiles, pay rules, skill merging, confidence
+and outlook thresholds, the number guard, plan repair, routing, the pause and resume of `ask_user`,
+the band's wording when pay is thin or single-valued, and the fallback brief written when the model
+cannot be reached. None of them need an API key.
 
 ## Layout
 
@@ -135,5 +153,5 @@ scout/nodes.py          the nodes and the routing functions
 scout/graph.py          the StateGraph and checkpointer
 scout/render.py         JSON and Markdown output
 tests/                  no-key tests for the core and the nodes
-samples/                two runs: one clear request, one ambiguous
+samples/                two runs: one clear request, one ambiguous, each with a trace.json
 ```
