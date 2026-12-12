@@ -11,8 +11,10 @@ from .llm import call_with_backoff, get_model, structured
 from .market import (
     assemble_brief,
     build_analysis,
+    counted,
     dedupe,
     facts_block,
+    fallback_draft,
     flag_unverified_numbers,
     is_vague_answer,
     make_batches,
@@ -33,7 +35,14 @@ from .prompts import (
     intake_user,
     plan_user,
 )
-from .schemas import BatchFindings, BriefDraft, BroadenedSearch, IntakeResult, SearchPlan
+from .schemas import (
+    BatchFindings,
+    BriefDraft,
+    BroadenedSearch,
+    IntakeResult,
+    MarketBrief,
+    SearchPlan,
+)
 from .state import MarketScoutState, QATurn
 from .tools import search_jobs
 
@@ -102,6 +111,26 @@ def intake(state: MarketScoutState) -> dict:
             }
         )
         warnings.append("The request did not name a role, so the raw text was searched as the title.")
+
+    already_asked = {q for turn in state.get("qa_log", []) for q in turn["questions"]}
+    if clarity.questions and not any(q not in already_asked for q in clarity.questions):
+        # Every question on the list was put already and did not resolve, so
+        # asking again would only burn a round.
+        clarity = clarity.model_copy(
+            update={
+                "is_clear": True,
+                "questions": [],
+                "reason": f"{clarity.reason} Proceeding: the same questions were already asked.",
+            }
+        )
+        assumptions = _merge_unique(
+            assumptions,
+            ["The open questions went unanswered, so the broadest reading of the request was searched."],
+        )
+    else:
+        clarity = clarity.model_copy(
+            update={"questions": [q for q in clarity.questions if q not in already_asked]}
+        )
 
     if not clarity.is_clear and rounds >= MAX_CLARIFY_ROUNDS:
         clarity = clarity.model_copy(
@@ -198,7 +227,7 @@ def _tool_summary(result: dict, added: int, total: int) -> str:
         return f"Search failed: {result.get('error')}. Try different arguments, or stop."
     titles = [p.get("title", "") for p in result.get("postings", [])[:5]]
     return (
-        f"Fetched {len(result.get('postings', []))} postings, {added} of them new. "
+        f"Fetched {counted(len(result.get('postings', [])), 'posting')}, {added} of them new. "
         f"Unique postings gathered: {total}. The API reports {result.get('available', 0)} "
         f"matches in total. Sample titles: {', '.join(t for t in titles if t)}"
     )
@@ -276,7 +305,7 @@ def broaden_search(state: MarketScoutState) -> dict:
     )
     warnings = list(state.get("warnings", []))
     warnings.append(
-        f"Broaden round {rounds}: only {have} postings so far, so the window widened to "
+        f"Broaden round {rounds}: only {counted(have, 'posting')} so far, so the window widened to "
         f"{new_plan.max_days_old} days and the search moved to '{location}'."
     )
     return {"plan": new_plan, "broaden_count": rounds, "warnings": warnings}
@@ -304,7 +333,7 @@ def analyse_batches(state: MarketScoutState) -> dict:
         kept = [f for f in result.findings if f.posting_id in valid_ids]
         if len(kept) < len(result.findings):
             warnings.append(
-                f"Batch {index}: dropped {len(result.findings) - len(kept)} findings that "
+                f"Batch {index}: dropped {counted(len(result.findings) - len(kept), 'finding')} that "
                 "matched no posting id."
             )
         findings.append(BatchFindings(findings=kept, skill_aliases=result.skill_aliases))
@@ -347,7 +376,12 @@ def write_brief(state: MarketScoutState) -> dict:
         SystemMessage(BRIEF_SYSTEM),
         HumanMessage(brief_user(request, facts, rating, driver)),
     ]
-    draft = structured(BriefDraft, messages)
+    try:
+        draft = structured(BriefDraft, messages)
+    except Exception as exc:
+        return {
+            "brief": _fallback_brief(state, analysis, request, rating, driver, warnings, exc)
+        }
 
     unverified = flag_unverified_numbers(_draft_text(draft), facts)
     if unverified:
@@ -358,7 +392,12 @@ def write_brief(state: MarketScoutState) -> dict:
                 "Rewrite it using only the facts."
             )
         )
-        draft = structured(BriefDraft, messages)
+        try:
+            draft = structured(BriefDraft, messages)
+        except Exception as exc:
+            return {
+                "brief": _fallback_brief(state, analysis, request, rating, driver, warnings, exc)
+            }
         unverified = flag_unverified_numbers(_draft_text(draft), facts)
         if unverified:
             warnings.append(
@@ -376,6 +415,23 @@ def write_brief(state: MarketScoutState) -> dict:
         generated_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
     )
     return {"brief": brief}
+
+
+def _fallback_brief(state, analysis, request, rating, driver, warnings, exc) -> MarketBrief:
+    """Keep the numbers and lose the prose rather than losing the run."""
+    warnings.append(
+        f"The prose model could not be reached ({type(exc).__name__}), so these sentences were "
+        "written from the computed facts rather than by the model. The numbers are unaffected."
+    )
+    return assemble_brief(
+        request=request,
+        analysis=analysis,
+        draft=fallback_draft(request, analysis, rating, driver),
+        qa_log=state.get("qa_log", []),
+        assumptions=state.get("assumptions", []),
+        warnings=warnings,
+        generated_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    )
 
 
 # --- routing ----------------------------------------------------------------

@@ -2,14 +2,25 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
+
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command
 
+from scout import nodes
 from scout.graph import STATE_MODELS
+from scout.llm import ModelUnavailable, _retry_wait
+from scout.market import build_analysis
 from scout.nodes import _merge_unique, _normalise_plan, _tool_summary, ask_user, route_after_fetch
-from scout.schemas import ClarityCheck, HiringRequest, SearchPlan
+from scout.schemas import (
+    BatchFindings,
+    ClarityCheck,
+    HiringRequest,
+    PostingFinding,
+    SearchPlan,
+)
 from scout.state import MarketScoutState
 
 
@@ -122,3 +133,72 @@ def test_tool_summary_reports_a_failure_as_text_the_model_can_act_on():
 
 def test_merge_unique_keeps_order_and_drops_repeats():
     assert _merge_unique(["a", "b"], ["b", "c", ""]) == ["a", "b", "c"]
+
+
+def _tiny_analysis():
+    created = (datetime.now(timezone.utc) - timedelta(days=2)).isoformat()
+    postings = [
+        {
+            "id": "1",
+            "title": "Backend Engineer",
+            "company": "Acme",
+            "location": "Austin, TX",
+            "created": created,
+            "description": "Java and REST APIs.",
+            "salary_min": 120_000,
+            "salary_max": 160_000,
+            "salary_is_predicted": False,
+        },
+        {
+            "id": "2",
+            "title": "Backend Engineer",
+            "company": "Globex",
+            "location": "Austin, TX",
+            "created": created,
+            "description": "Java, SQL.",
+            "salary_min": 130_000,
+            "salary_max": 170_000,
+            "salary_is_predicted": True,
+        },
+    ]
+    findings = [
+        BatchFindings(
+            findings=[
+                PostingFinding(
+                    posting_id="1", relevant=True, skills=["Java"], pay_period="annual",
+                    pay_currency="", employer="Acme",
+                ),
+                PostingFinding(
+                    posting_id="2", relevant=True, skills=["Java", "SQL"], pay_period="annual",
+                    pay_currency="", employer="Globex",
+                ),
+            ]
+        )
+    ]
+    plan = _plan(country_code="us", currency="USD", location_query="Austin, TX")
+    return build_analysis(postings, findings, plan, 0, "Backend Engineer", "Austin, TX")
+
+
+def test_write_brief_keeps_the_numbers_when_the_prose_model_is_unreachable(monkeypatch):
+    def unreachable(schema, messages):
+        raise ModelUnavailable("free tier is out of requests")
+
+    monkeypatch.setattr(nodes, "structured", unreachable)
+    state = {
+        "request": HiringRequest(role="Backend Engineer", location="Austin, TX"),
+        "analysis": _tiny_analysis(),
+        "warnings": [],
+    }
+
+    brief = nodes.write_brief(state)["brief"]
+
+    assert [i.area for i in brief.insights] == ["demand", "compensation", "skills"]
+    assert brief.recommendations.lead_skills[0] == "Java"
+    assert "USD" in brief.recommendations.salary_band
+    assert any("could not be reached" in w for w in brief.run_notes.warnings)
+
+
+def test_retry_wait_reads_the_delay_the_api_asks_for():
+    assert _retry_wait(RuntimeError("RetryInfo... retryDelay': '59465s'")) == 59465.0
+    assert _retry_wait(RuntimeError("Please retry in 16h31m5.5s.")) == 16 * 3600 + 31 * 60 + 5.5
+    assert _retry_wait(RuntimeError("HTTP 503 service unavailable")) is None

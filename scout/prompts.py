@@ -40,7 +40,7 @@ ANALYSE_SYSTEM = """You read a batch of job postings and extract facts from them
 For every posting return:
 - posting_id: copy the id exactly as given.
 - relevant: true only if the posting is genuinely for the role being researched.
-- skills: the concrete skills the posting asks for, at most 12, in a canonical spelling ("PostgreSQL", not "Postgres").
+- skills: the concrete skills the posting asks for, at most 12, in a canonical spelling written the way the industry writes it ("PostgreSQL" not "postgres", "Power BI" not "powerbi", "Kubernetes" not "k8s").
 - pay_period: annual, monthly, hourly or unknown, judged from the posting text. The API's salary fields carry no period.
 - pay_currency: the currency stated in the posting text, or empty if none is stated.
 - employer: the hiring company.
@@ -50,8 +50,10 @@ Also return skill_aliases: one entry per canonical skill, listing the other spel
 BRIEF_SYSTEM = """You write the prose of a talent market brief that a customer success manager will hand to a client.
 
 - Quote only numbers that appear in the FACTS block, copied exactly. Never introduce a number that is not there, and never restate one as a different figure.
+- Put the currency code in front of every pay figure you write, such as "USD 145,479" or "INR 1,275,000". A bare number is not a pay figure.
+- If the facts say the middle 50% is one value only, say so. Do not dress a single figure up as a range.
 - Plain language. No hype, no filler, no advice the facts do not support.
-- Write 3 to 6 insights, at least one each for demand, compensation and skills.
+- Write 3 to 6 insights, covering demand, compensation and skills. Each insight needs a distinct area label from exactly these words: demand, compensation, skills. Use an area only once, so combine what you would say about it into one statement.
 - The outlook rating is already decided. Write the one-line reason for it; do not argue with it."""
 
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from .market import counted
 from .schemas import MarketBrief
 
 
@@ -27,7 +28,7 @@ def to_markdown(brief: MarketBrief) -> str:
     for insight in brief.insights:
         lines += [
             f"### {insight.area.capitalize()} — {insight.confidence} confidence "
-            f"({insight.postings_behind} postings)",
+            f"({counted(insight.postings_behind, 'posting')})",
             "",
             insight.statement,
             "",

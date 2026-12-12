@@ -94,7 +94,9 @@ class InsightDraft(BaseModel):
 
 class BriefDraft(BaseModel):
     summary: str = Field(description="2-3 sentences on the market for this role and location")
-    insights: list[InsightDraft] = Field(description="3-6 findings, at least one per area")
+    insights: list[InsightDraft] = Field(
+        description="3-6 findings. Use each area at most once, so no two headings repeat."
+    )
     recommended_title: str
     lead_skills: list[str] = Field(description="Skills the job description should lead with, from FACTS only")
     recommendation_rationale: str
@@ -126,6 +128,7 @@ class PayStats(BaseModel):
     currency: str
     period: str
     postings_with_usable_pay: int
+    disclosed_count: int
     disclosure_share: float
     predicted_share: float
     used_predicted_values: bool
@@ -155,7 +158,9 @@ class MarketAnalysis(BaseModel):
 
 
 class Insight(BaseModel):
-    area: InsightArea
+    # str, not InsightArea: assemble_brief numbers a repeated area so two headings
+    # never collide in the Markdown.
+    area: str
     statement: str
     postings_behind: int
     confidence: Confidence

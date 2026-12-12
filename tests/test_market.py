@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 
 from scout.market import (
+    fallback_draft,
     annualise,
     assemble_brief,
     build_analysis,
@@ -227,3 +228,92 @@ def test_assemble_brief_attaches_evidence_and_rejects_unknown_skills():
     assert "INR" in brief.recommendations.salary_band
     assert brief.run_notes.questions_asked == ["Which engineering field?"]
     assert brief.hiring_outlook.rating == "Hard to fill"
+
+
+def _brief_from(draft: BriefDraft, analysis=None):
+    if analysis is None:
+        postings, findings = _analysis_fixture()
+        analysis = build_analysis(postings, findings, PLAN, 0, "Data Analyst", "Bangalore")
+    return analysis, assemble_brief(
+        request=HiringRequest(role="Data Analyst", location="Bangalore"),
+        analysis=analysis,
+        draft=draft,
+        qa_log=[],
+        assumptions=[],
+        warnings=[],
+        generated_at="2026-12-12T00:00:00+00:00",
+    )
+
+
+def _draft(insights):
+    return BriefDraft(
+        summary="Three employers are hiring.",
+        insights=insights,
+        recommended_title="Data Analyst",
+        lead_skills=[],
+        recommendation_rationale="Lead with the skills that appear most.",
+        outlook_reason="Few postings in the window.",
+    )
+
+
+def test_a_repeated_area_gets_a_numbered_label_so_two_headings_never_collide():
+    analysis, brief = _brief_from(
+        _draft(
+            [
+                InsightDraft(area="demand", statement="Volume is thin."),
+                InsightDraft(area="demand", statement="Postings are recent."),
+            ]
+        )
+    )
+
+    assert [i.area for i in brief.insights] == ["demand", "demand (2)"]
+
+
+def test_the_band_admits_when_most_of_it_rests_on_predicted_pay():
+    analysis, brief = _brief_from(
+        _draft([InsightDraft(area="compensation", statement="Pay clusters near the median.")])
+    )
+
+    assert analysis.pay.used_predicted_values is True
+    assert "employer-stated pay in only 2 postings" in brief.recommendations.salary_band
+
+
+def test_the_alias_table_keeps_the_industry_spelling_even_when_the_model_lower_cases_it():
+    postings = [_posting("1", "Acme"), _posting("2", "Globex")]
+    findings = [
+        BatchFindings(
+            findings=[_finding("1", skills=["powerbi"]), _finding("2", skills=["Power BI"])]
+        )
+    ]
+    analysis = build_analysis(postings, findings, PLAN, 0, "Data Analyst", "Bangalore")
+
+    assert [(s.skill, s.postings) for s in analysis.skills] == [("Power BI", 2)]
+
+
+def test_a_single_pay_point_is_not_pretended_to_be_a_range():
+    postings = [_posting("1", "Acme", 1_400_000, 1_500_000)]
+    findings = [BatchFindings(findings=[_finding("1", skills=["SQL"])])]
+    analysis = build_analysis(postings, findings, PLAN, 0, "Data Analyst", "Bangalore")
+    _, brief = _brief_from(
+        _draft([InsightDraft(area="compensation", statement="One posting carries pay.")]),
+        analysis=analysis,
+    )
+
+    assert analysis.pay.p25 == analysis.pay.p75
+    assert "per year from a single usable pay figure" in brief.recommendations.salary_band
+    assert "1,450,000 - " not in brief.recommendations.salary_band
+
+
+def test_fallback_draft_supports_every_number_it_writes():
+    postings, findings = _analysis_fixture()
+    analysis = build_analysis(postings, findings, PLAN, 0, "Data Analyst", "Bangalore")
+    request = HiringRequest(role="Data Analyst", location="Bangalore")
+
+    draft = fallback_draft(request, analysis, "Hard to fill", "thin market")
+    text = "\n".join(
+        [draft.summary, draft.recommendation_rationale, draft.outlook_reason]
+        + [f"{i.area}: {i.statement}" for i in draft.insights]
+    )
+
+    assert [i.area for i in draft.insights] == ["demand", "compensation", "skills"]
+    assert flag_unverified_numbers(text, facts_block(analysis)) == []

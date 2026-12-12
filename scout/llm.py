@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import os
 import random
+import re
 import threading
 import time
 
@@ -21,6 +22,8 @@ from pydantic import BaseModel, ValidationError
 MIN_INTERVAL = float(os.getenv("LLM_MIN_INTERVAL_SECONDS", "4.0"))
 BACKOFF_ATTEMPTS = 4
 SCHEMA_ATTEMPTS = 2
+# A rate limit that clears in an hour is not worth sleeping through mid-run.
+USEFUL_WAIT_SECONDS = 90.0
 
 RETRYABLE = (
     "429", "resource_exhausted", "500", "502", "503", "504",
@@ -30,6 +33,23 @@ SCHEMA_ERRORS = ("validation", "schema", "parse", "json", "invalid argument", "d
 
 _lock = threading.Lock()
 _last_call = 0.0
+
+
+class ModelUnavailable(RuntimeError):
+    """The model cannot serve this run, and waiting it out is not an option."""
+
+
+def _retry_wait(exc: Exception) -> float | None:
+    """How long the API says to wait, when it bothers to say."""
+    text = str(exc)
+    match = re.search(r"retryDelay'?\s*:\s*'?(\d+(?:\.\d+)?)s", text)
+    if match:
+        return float(match.group(1))
+    match = re.search(r"retry in\s+(?:(\d+)h)?(?:(\d+)m)?(\d+(?:\.\d+)?)s", text, re.IGNORECASE)
+    if match:
+        hours, minutes, seconds = (float(g or 0) for g in match.groups())
+        return hours * 3600 + minutes * 60 + seconds
+    return None
 
 
 def _throttle() -> None:
@@ -61,7 +81,7 @@ def get_model() -> ChatGoogleGenerativeAI:
     if not api_key:
         raise RuntimeError("Set GOOGLE_API_KEY in .env before running the agent.")
     return ChatGoogleGenerativeAI(
-        model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
+        model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash"),
         temperature=0,
         google_api_key=api_key,
         max_retries=0,
@@ -78,6 +98,12 @@ def call_with_backoff(fn, *args):
         except Exception as exc:
             if not _is_retryable(exc):
                 raise
+            wait = _retry_wait(exc)
+            if wait is not None and wait > USEFUL_WAIT_SECONDS:
+                raise ModelUnavailable(
+                    f"The model is refusing calls and says to retry in {int(wait)}s, "
+                    f"which is longer than this run should wait. {exc}"
+                ) from exc
             last = exc
             if attempt < BACKOFF_ATTEMPTS - 1:
                 time.sleep(min(60, 5 * 2**attempt) + random.uniform(0, 1))

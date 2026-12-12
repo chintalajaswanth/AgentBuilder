@@ -19,6 +19,7 @@ from .schemas import (
     HiringOutlook,
     HiringRequest,
     Insight,
+    InsightDraft,
     MarketAnalysis,
     MarketBrief,
     PayStats,
@@ -57,20 +58,22 @@ VAGUE_ANSWERS = {
     "no idea", "anything", "any", "whatever", "you decide", "up to you", "na", "n a",
 }
 
-# Safety net for spelling variants the model misses. Keys are normalised.
+# Safety net for spelling variants the model misses. The key is the display
+# spelling, so it has to be written the way the industry writes it: this table
+# wins over whatever spelling the model happened to use.
 BUILTIN_ALIASES = {
-    "postgresql": ["postgres", "psql", "postgre sql"],
-    "javascript": ["js", "ecmascript"],
-    "typescript": ["ts"],
-    "kubernetes": ["k8s"],
-    "react": ["reactjs", "react js"],
-    "nodejs": ["node js", "node"],
-    "amazonwebservices": ["aws"],
-    "powerbi": ["power bi"],
-    "scikitlearn": ["sklearn", "scikit learn"],
-    "machinelearning": ["ml"],
+    "PostgreSQL": ["postgres", "psql", "postgre sql"],
+    "JavaScript": ["js", "ecmascript"],
+    "TypeScript": ["ts"],
+    "Kubernetes": ["k8s", "kube"],
+    "React": ["reactjs", "react js"],
+    "Node.js": ["node js", "node"],
+    "AWS": ["amazon web services", "amazonwebservices"],
+    "Power BI": ["powerbi", "power-bi"],
+    "scikit-learn": ["sklearn", "scikit learn"],
+    "Machine Learning": ["ml", "machine learning"],
     "Microsoft Excel": ["excel", "msexcel", "ms excel"],
-    "continuousintegration": ["ci"],
+    "Continuous Integration": ["ci", "ci/cd", "cicd"],
 }
 
 _NUMBER = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(k|lakhs?|lacs?|crores?)?(?![a-z])", re.IGNORECASE)
@@ -137,16 +140,20 @@ def normalise_skill(name: str) -> str:
 def build_skill_index(
     batch_findings: list[BatchFindings],
 ) -> tuple[dict[str, set[str]], dict[str, str]]:
-    """Canonical key -> alias keys, and canonical key -> display spelling."""
+    """Canonical key -> alias keys, and canonical key -> display spelling.
+
+    The built-in table goes first so a known product keeps its real name even
+    when the model writes it lower-case, and the merge is checked before the
+    display map, so a variant folds in instead of standing on its own.
+    """
     aliases: dict[str, set[str]] = {}
     display: dict[str, str] = {}
-    pairs = [
+    model_pairs = [
         (alias.canonical, alias.variants)
         for bf in batch_findings
         for alias in bf.skill_aliases
     ]
-    pairs += list(BUILTIN_ALIASES.items())
-    for canonical, variants in pairs:
+    for canonical, variants in list(BUILTIN_ALIASES.items()) + model_pairs:
         key = normalise_skill(canonical)
         if not key:
             continue
@@ -158,10 +165,8 @@ def build_skill_index(
 
 def resolve_skill(raw: str, aliases: dict[str, set[str]], display: dict[str, str]) -> str:
     key = normalise_skill(raw)
-    if key in display:
-        return display[key]
     for canonical_key, variants in aliases.items():
-        if key in variants:
+        if key == canonical_key or key in variants:
             return display[canonical_key]
     return raw.strip()
 
@@ -300,19 +305,20 @@ def build_analysis(
         note = "No relevant posting gave a usable salary, so no band can be set."
     elif used_predicted:
         note = (
-            f"Only {len(disclosed)} postings disclose pay, so the band includes "
-            f"{len(predicted)} Adzuna-predicted values."
+            f"Only {counted(len(disclosed), 'disclosed salary figure')}, so the band also uses "
+            f"{counted(len(predicted), 'Adzuna-predicted figure')}."
         )
     else:
         note = (
-            f"Band uses the {len(disclosed)} postings that disclose pay; "
-            f"{len(predicted)} predicted values were left out."
+            f"Band uses {counted(len(disclosed), 'disclosed salary figure')}, excluding "
+            f"{counted(len(predicted), 'Adzuna-predicted figure')}."
         )
 
     pay = PayStats(
         currency=plan.currency.strip().upper(),
         period="annual",
         postings_with_usable_pay=len(values),
+        disclosed_count=len(disclosed),
         disclosure_share=round(len(disclosed) / n_relevant, 3) if n_relevant else 0.0,
         predicted_share=round(len(predicted) / n_relevant, 3) if n_relevant else 0.0,
         used_predicted_values=used_predicted,
@@ -353,15 +359,28 @@ def build_analysis(
 # --- brief ------------------------------------------------------------------
 
 
+def money(value: float | None) -> str:
+    return "not available" if value is None else f"{value:,.0f}"
+
+
+def shown(value) -> str:
+    return "unknown" if value is None else f"{value}"
+
+
+def counted(count: int, word: str) -> str:
+    return f"{count} {word}" if count == 1 else f"{count} {word}s"
+
+
 def facts_block(analysis: MarketAnalysis) -> str:
     """The only numbers the model is allowed to quote, in one block."""
     demand, pay = analysis.demand, analysis.pay
+
     lines = [
         f"role: {analysis.role}",
         f"location: {analysis.location}",
         f"postings fetched: {demand.postings_fetched}",
         f"relevant postings: {demand.postings_relevant} ({demand.relevance_share:.0%} of fetched)",
-        f"median posting age in days: {demand.median_age_days}",
+        f"median posting age in days: {shown(demand.median_age_days)}",
         f"share of postings from the last 7 days: {demand.share_last_7_days:.0%}"
         if demand.share_last_7_days is not None
         else "share of postings from the last 7 days: unknown",
@@ -374,15 +393,82 @@ def facts_block(analysis: MarketAnalysis) -> str:
         f"postings with usable pay: {pay.postings_with_usable_pay}",
         f"share of relevant postings disclosing pay: {pay.disclosure_share:.0%}",
         f"share of relevant postings with predicted pay: {pay.predicted_share:.0%}",
-        f"median pay: {pay.median}",
-        f"middle 50% pay: {pay.p25} to {pay.p75}",
-        f"lowest and highest usable pay: {pay.lowest} to {pay.highest}",
+        f"median pay: {money(pay.median)}",
+        (
+            f"middle 50% pay: one value only ({money(pay.median)}), because "
+            f"{counted(pay.postings_with_usable_pay, 'usable pay figure')} landed on it"
+            if pay.median is not None and pay.p25 == pay.p75
+            else f"middle 50% pay: {money(pay.p25)} to {money(pay.p75)}"
+        ),
+        (
+            f"lowest and highest usable pay: {money(pay.lowest)}"
+            if pay.lowest == pay.highest
+            else f"lowest and highest usable pay: {money(pay.lowest)} to {money(pay.highest)}"
+        ),
         f"pay note: {pay.note}",
         f"share of relevant postings with extracted skills: {analysis.skills_coverage:.0%}",
         "skills by postings mentioning them: "
         + ", ".join(f"{s.skill} ({s.postings}, {s.share:.0%})" for s in analysis.skills),
     ]
     return "\n".join(lines)
+
+
+def fallback_draft(
+    request: HiringRequest, analysis: MarketAnalysis, rating: str, driver: str
+) -> BriefDraft:
+    """Prose written from the facts alone, for when the model cannot be called.
+
+    The numbers are still the computed ones; only the sentences are plain.
+    """
+    demand, pay = analysis.demand, analysis.pay
+    summary = (
+        f"{demand.postings_relevant} of {demand.postings_fetched} postings fetched over the last "
+        f"{demand.search_window_days} days are relevant to {request.role} in {request.location}, "
+        f"across {counted(demand.distinct_employers, 'distinct employer')}. "
+    )
+    if demand.median_age_days is not None:
+        summary += f"Median posting age is {shown(demand.median_age_days)} days. "
+    summary += pay.note
+
+    if pay.median is None:
+        pay_line = f"No relevant posting gave a usable salary, so no band ({pay.note})"
+    else:
+        pay_line = (
+            f"employer-stated pay in {pay.disclosed_count} of "
+            f"{counted(demand.postings_relevant, 'relevant posting')} "
+            f"({pay.disclosure_share:.0%}); median {pay.currency} {money(pay.median)}, middle 50% "
+            f"{money(pay.p25)} to {money(pay.p75)}"
+        )
+    listed = ", ".join(
+        f"{s.skill} in {counted(s.postings, 'posting')}" for s in analysis.skills[:3]
+    )
+    skills_line = (
+        f"Skills were extracted from {analysis.skills_coverage:.0%} of relevant postings; "
+        f"most listed: {listed or 'none'}"
+    )
+
+    return BriefDraft(
+        summary=summary,
+        insights=[
+            InsightDraft(
+                area="demand",
+                statement=(
+                    f"{demand.postings_relevant} relevant postings out of "
+                    f"{demand.postings_fetched} fetched; the top 5 employers account for "
+                    f"{demand.top5_share:.0%} of them"
+                ),
+            ),
+            InsightDraft(area="compensation", statement=pay_line),
+            InsightDraft(area="skills", statement=skills_line),
+        ],
+        recommended_title=request.role,
+        lead_skills=[s.skill for s in analysis.skills[:5]],
+        recommendation_rationale=(
+            f"Lead the job description with {', '.join(s.skill for s in analysis.skills[:3])}, "
+            "which are the skills current postings ask for most often."
+        ),
+        outlook_reason=f"Rated {rating} on a {driver}.",
+    )
 
 
 def flag_unverified_numbers(text: str, facts: str) -> list[str]:
@@ -409,7 +495,7 @@ def _evidence(area: str, analysis: MarketAnalysis) -> tuple[int, float, str]:
         return (
             pay.postings_with_usable_pay,
             pay.disclosure_share,
-            f"{pay.postings_with_usable_pay} postings with usable pay; "
+            f"{counted(pay.postings_with_usable_pay, 'posting')} with usable pay; "
             f"{pay.disclosure_share:.0%} of relevant postings disclose it",
         )
     if area == "skills":
@@ -430,8 +516,8 @@ def _caveat(level: str, postings: int, coverage: float) -> str:
     if level == "High":
         return ""
     if level == "Medium":
-        return f"Directional: {postings} postings, {coverage:.0%} coverage of the relevant pool."
-    return f"Thin evidence: {postings} postings, {coverage:.0%} coverage. Treat as a signal only."
+        return f"Directional: {counted(postings, 'posting')}, {coverage:.0%} coverage of the relevant pool."
+    return f"Thin evidence: {counted(postings, 'posting')}, {coverage:.0%} coverage. Treat as a signal only."
 
 
 def assemble_brief(
@@ -444,12 +530,16 @@ def assemble_brief(
     generated_at: str,
 ) -> MarketBrief:
     insights: list[Insight] = []
+    seen_areas: dict[str, int] = {}
     for item in draft.insights[:6]:
         postings, coverage, evidence = _evidence(item.area, analysis)
         level = confidence_level(postings, coverage)
+        area = item.area.strip() or "general"
+        seen_areas[area] = seen_areas.get(area, 0) + 1
+        label = area if seen_areas[area] == 1 else f"{area} ({seen_areas[area]})"
         insights.append(
             Insight(
-                area=item.area,
+                area=label,
                 statement=item.statement.strip(),
                 postings_behind=postings,
                 confidence=level,
@@ -466,10 +556,25 @@ def assemble_brief(
     pay = analysis.pay
     if pay.median is None:
         band = f"No band: too few postings disclose pay in {pay.currency}."
+    elif pay.p25 == pay.p75:
+        band = (
+            f"{pay.currency} {money(round_band(pay.median))} per year from a single usable pay "
+            "figure, so there is no spread to show"
+        )
     else:
         band = (
-            f"{pay.currency} {round_band(pay.p25):,.0f} - {round_band(pay.p75):,.0f} per year "
-            f"(middle 50% of postings with usable pay)"
+            f"{pay.currency} {money(round_band(pay.p25))} - {money(round_band(pay.p75))} per year "
+            f"(middle 50% of {counted(pay.postings_with_usable_pay, 'posting')} with usable pay)"
+        )
+    if pay.median is not None and pay.postings_with_usable_pay < MIN_DISCLOSED_FOR_BAND:
+        band += (
+            f" - indicative only, since fewer than {MIN_DISCLOSED_FOR_BAND} postings in this pool "
+            "carry pay, so it is not a band to price a hire on"
+        )
+    if pay.used_predicted_values:
+        band += (
+            f" - employer-stated pay in only {counted(pay.disclosed_count, 'posting')} of them; "
+            "the rest are Adzuna's predictions"
         )
 
     rating, driver = outlook_rating(analysis)
