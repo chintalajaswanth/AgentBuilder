@@ -217,7 +217,7 @@ def _new_run(request: str, thread: str):
 
 
 def live_tab() -> None:
-    if os.getenv("ENABLE_LIVE", "1") != "1":
+    if os.getenv("ENABLE_LIVE", "0") != "1":
         st.info(
             "The live run is not available on this demo. Explore the "
             "**Sample runs** and **How it works** tabs instead."
@@ -286,10 +286,17 @@ st.caption(
     "evidence-backed talent market brief."
 )
 
-tab_samples, tab_live, tab_how = st.tabs(["Sample runs", "Live run", "How it works"])
-with tab_samples:
-    sample_tab()
-with tab_live:
-    live_tab()
-with tab_how:
-    how_it_works_tab()
+if os.getenv("ENABLE_LIVE", "0") == "1":
+    tab_samples, tab_live, tab_how = st.tabs(["Sample runs", "Live run", "How it works"])
+    with tab_samples:
+        sample_tab()
+    with tab_live:
+        live_tab()
+    with tab_how:
+        how_it_works_tab()
+else:
+    tab_samples, tab_how = st.tabs(["Sample runs", "How it works"])
+    with tab_samples:
+        sample_tab()
+    with tab_how:
+        how_it_works_tab()
