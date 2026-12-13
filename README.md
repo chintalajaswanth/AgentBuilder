@@ -58,12 +58,32 @@ A small Streamlit dashboard renders the two sample runs (no API calls, no credit
 and can also run a fresh request live, including the clarifying pause.
 
 ```bash
-pip install -r requirements-ui.txt
+pip install -r requirements.txt
 python -m streamlit run ui/app.py
 ```
 
 Then open http://localhost:8501. Browsing the sample runs costs nothing; the
 "Live run" tab drives the same graph and therefore the same APIs.
+
+### Deploy on Streamlit Community Cloud (free)
+
+1. Push this repo to GitHub (it is public).
+2. Go to <https://share.streamlit.io> and sign in with GitHub.
+3. **New app** → repository `chintalajaswanth/AgentBuilder`, branch `main`,
+   main file path `ui/app.py`.
+4. **Advanced settings → Secrets**, either leave it empty (the sample tabs work
+   with no keys) or paste your keys to enable the live tab:
+
+   ```toml
+   GOOGLE_API_KEY = "..."
+   ADZUNA_APP_ID = "..."
+   ADZUNA_APP_KEY = "..."
+   GEMINI_MODEL = "gemini-3.5-flash"
+   ```
+
+   Add `ENABLE_LIVE = "0"` to keep the public app read-only (sample tabs only)
+   so visitors cannot spend your API quota.
+5. Deploy. The app gets a public `*.streamlit.app` URL on the free tier.
 
 ## The graph
 

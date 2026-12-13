@@ -5,3 +5,5 @@ langchain-google-genai==4.4.3
 pydantic==2.14.4
 python-dotenv==1.2.4
 requests==2.34.2
+# Optional web UI / deployment (also used by Streamlit Community Cloud)
+streamlit==1.40.2

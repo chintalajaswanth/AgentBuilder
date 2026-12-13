@@ -15,6 +15,7 @@ Run it with::
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -24,7 +25,38 @@ ROOT = Path(__file__).resolve().parent.parent
 SAMPLES = ROOT / "samples"
 sys.path.insert(0, str(ROOT))
 
+
 st.set_page_config(page_title="Talent Market Scout", page_icon="🔎", layout="wide")
+
+
+def _load_secrets() -> None:
+    """Bridge hosted secrets into environment variables, lazily.
+
+    The core agent reads ``os.getenv(...)`` (see scout/llm.py and scout/tools.py).
+    Locally that comes from ``.env``; on Streamlit Community Cloud there is no
+    ``.env``, so copy string secrets from ``st.secrets`` into the environment.
+    This is only called on a live run, and it skips the lookup when no secret
+    source exists, so Streamlit does not print a "No secrets found" banner.
+    """
+    if os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY"):
+        return
+    try:
+        paths = st.config.get_option("secrets.files") or []
+    except Exception:
+        paths = []
+    has_source = any(
+        (str(path).endswith(".toml") and os.path.isfile(path)) or os.path.isdir(path)
+        for path in paths
+    )
+    if not has_source:
+        return
+    try:
+        secrets = dict(st.secrets)
+    except Exception:
+        return
+    for key, value in secrets.items():
+        if isinstance(value, str) and not os.getenv(key):
+            os.environ[key] = value
 
 CONFIDENCE_COLOUR = {"High": "green", "Medium": "orange", "Low": "red"}
 
@@ -176,6 +208,7 @@ def _new_run(request: str, thread: str):
     from dotenv import load_dotenv
 
     load_dotenv(ROOT / ".env")
+    _load_secrets()
     from scout.graph import build_graph
 
     app = build_graph()
@@ -185,6 +218,13 @@ def _new_run(request: str, thread: str):
 
 
 def live_tab() -> None:
+    if os.getenv("ENABLE_LIVE", "1") != "1":
+        st.info(
+            "The live run is turned off on this deployment to protect the API "
+            "quota. The **Sample runs** and **How it works** tabs work with no "
+            "API calls at all."
+        )
+        return
     st.caption(
         "This runs the real graph and calls the Gemini and Adzuna APIs. "
         "It uses your free-tier quota."
