@@ -19,10 +19,14 @@ import sys
 from pathlib import Path
 
 import streamlit as st
+from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLES = ROOT / "samples"
 sys.path.insert(0, str(ROOT))
+
+# Make a local .env available to the whole app, not just the live run.
+load_dotenv(ROOT / ".env")
 
 
 st.set_page_config(page_title="Talent Market Scout", page_icon="🔎", layout="wide")
@@ -216,13 +220,26 @@ def _new_run(request: str, thread: str):
     return app, config, result
 
 
-def live_tab() -> None:
-    if os.getenv("ENABLE_LIVE", "0") != "1":
-        st.info(
-            "The live run is not available on this demo. Explore the "
-            "**Sample runs** and **How it works** tabs instead."
+def _friendly_error(exc: Exception) -> str | None:
+    """Turn a missing-key failure into a clear, non-scary notice."""
+    message = str(exc)
+    needles = (
+        "GOOGLE_API_KEY",
+        "GEMINI_API_KEY",
+        "ADZUNA_APP_ID",
+        "ADZUNA_APP_KEY",
+        "API key",
+        "api key",
+    )
+    if any(needle in message for needle in needles):
+        return (
+            "Live run needs API keys. Add them to `.env` locally (see the "
+            "README) or to this app's Secrets, then try again."
         )
-        return
+    return None
+
+
+def live_tab() -> None:
     st.caption("Run a fresh hiring request end to end.")
 
     if "live" not in st.session_state:
@@ -239,7 +256,11 @@ def live_tab() -> None:
                 app, config, result = _new_run(request, "ui-run")
                 st.session_state.live = {"app": app, "config": config, "result": result}
             except Exception as exc:  # noqa: BLE001 - surface any failure to the user
-                st.error(f"Run failed: {exc}")
+                hint = _friendly_error(exc)
+                if hint:
+                    st.info(hint)
+                else:
+                    st.error(f"Run failed: {exc}")
                 st.session_state.live = None
         state = st.session_state.live
 
@@ -266,7 +287,11 @@ def live_tab() -> None:
                         "result": resumed,
                     }
                 except Exception as exc:  # noqa: BLE001
-                    st.error(f"Resume failed: {exc}")
+                    hint = _friendly_error(exc)
+                    if hint:
+                        st.info(hint)
+                    else:
+                        st.error(f"Resume failed: {exc}")
             st.rerun()
         return
 
@@ -286,17 +311,10 @@ st.caption(
     "evidence-backed talent market brief."
 )
 
-if os.getenv("ENABLE_LIVE", "0") == "1":
-    tab_samples, tab_live, tab_how = st.tabs(["Sample runs", "Live run", "How it works"])
-    with tab_samples:
-        sample_tab()
-    with tab_live:
-        live_tab()
-    with tab_how:
-        how_it_works_tab()
-else:
-    tab_samples, tab_how = st.tabs(["Sample runs", "How it works"])
-    with tab_samples:
-        sample_tab()
-    with tab_how:
-        how_it_works_tab()
+tab_samples, tab_live, tab_how = st.tabs(["Sample runs", "Live run", "How it works"])
+with tab_samples:
+    sample_tab()
+with tab_live:
+    live_tab()
+with tab_how:
+    how_it_works_tab()

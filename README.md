@@ -71,15 +71,15 @@ drives the same graph as the CLI.
 2. Go to <https://share.streamlit.io> and sign in with GitHub.
 3. **New app** → repository `chintalajaswanth/AgentBuilder`, branch `main`,
    main file path `ui/app.py`.
-4. **Advanced settings → Secrets** are optional. The dashboard is read-only by
-   default; to enable the live tab, add your keys and set `ENABLE_LIVE = "1"`:
+4. **Advanced settings → Secrets** are optional. Add your keys there to make the
+   live tab work on the hosted app (otherwise the app still runs, and the live
+   tab will ask for keys):
 
    ```toml
    GOOGLE_API_KEY = "..."
    ADZUNA_APP_ID = "..."
    ADZUNA_APP_KEY = "..."
    GEMINI_MODEL = "gemini-3.5-flash"
-   ENABLE_LIVE = "1"
    ```
 5. Deploy. The app gets a public `*.streamlit.app` URL.
 
