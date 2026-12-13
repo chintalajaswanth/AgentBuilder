@@ -54,16 +54,16 @@ The two runs in `samples/` are produced by the two commands above.
 
 ## Optional web UI
 
-A small Streamlit dashboard renders the two sample runs (no API calls, no credits)
-and can also run a fresh request live, including the clarifying pause.
+A small Streamlit dashboard renders the two sample runs and can also run a
+fresh request live, including the clarifying pause.
 
 ```bash
 pip install -r requirements.txt
 python -m streamlit run ui/app.py
 ```
 
-Then open http://localhost:8501. Browsing the sample runs costs nothing; the
-"Live run" tab drives the same graph and therefore the same APIs.
+Then open http://localhost:8501. The sample runs are static; the "Live run" tab
+drives the same graph as the CLI.
 
 ### Deploy on Streamlit Community Cloud (free)
 
@@ -81,9 +81,8 @@ Then open http://localhost:8501. Browsing the sample runs costs nothing; the
    GEMINI_MODEL = "gemini-3.5-flash"
    ```
 
-   Add `ENABLE_LIVE = "0"` to keep the public app read-only (sample tabs only)
-   so visitors cannot spend your API quota.
-5. Deploy. The app gets a public `*.streamlit.app` URL on the free tier.
+   Add `ENABLE_LIVE = "0"` to keep the public app read-only (sample tabs only).
+5. Deploy. The app gets a public `*.streamlit.app` URL.
 
 ## The graph
 

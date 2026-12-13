@@ -3,9 +3,8 @@
 Two ways to use it:
 
 1. **Sample runs** -- browse the two committed runs in ``samples/`` as a
-   readable dashboard. No model calls, no API credits.
-2. **Live run** -- type a hiring request and run the real graph. This calls the
-   Gemini and Adzuna APIs, so it costs quota.
+   readable dashboard.
+2. **Live run** -- type a hiring request and run the graph end to end.
 
 Run it with::
 
@@ -220,15 +219,11 @@ def _new_run(request: str, thread: str):
 def live_tab() -> None:
     if os.getenv("ENABLE_LIVE", "1") != "1":
         st.info(
-            "The live run is turned off on this deployment to protect the API "
-            "quota. The **Sample runs** and **How it works** tabs work with no "
-            "API calls at all."
+            "The live run is not available on this demo. Explore the "
+            "**Sample runs** and **How it works** tabs instead."
         )
         return
-    st.caption(
-        "This runs the real graph and calls the Gemini and Adzuna APIs. "
-        "It uses your free-tier quota."
-    )
+    st.caption("Run a fresh hiring request end to end.")
 
     if "live" not in st.session_state:
         st.session_state.live = None
