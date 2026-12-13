@@ -1,0 +1,79 @@
+{
+  "role": "Backend Software Engineer",
+  "location": "Austin, TX",
+  "generated_at": "2026-12-12T15:24:43+00:00",
+  "summary": "In Austin, TX, the Backend Software Engineer market reflects limited overall selection with 14 relevant postings out of 63 fetched. Hiring activity is current, with 64% of listings originating in the last 7 days across 13 distinct employers. The median pay for the role stands at 145,479.",
+  "insights": [
+    {
+      "area": "demand",
+      "statement": "There are 14 relevant postings identified across 13 distinct employers over a 30 day search window.",
+      "postings_behind": 14,
+      "confidence": "Low",
+      "evidence": "14 relevant postings out of 63 fetched",
+      "caveat": "Thin evidence: 14 postings, 22% coverage. Treat as a signal only."
+    },
+    {
+      "area": "demand",
+      "statement": "Recency is high, with 64% of postings published in the last 7 days.",
+      "postings_behind": 14,
+      "confidence": "Low",
+      "evidence": "14 relevant postings out of 63 fetched",
+      "caveat": "Thin evidence: 14 postings, 22% coverage. Treat as a signal only."
+    },
+    {
+      "area": "compensation",
+      "statement": "The median pay is 145,479, with the middle 50% pay range extending from 128,103 to 172,924.",
+      "postings_behind": 12,
+      "confidence": "Low",
+      "evidence": "12 postings with usable pay; 21% of relevant postings disclose it",
+      "caveat": "Thin evidence: 12 postings, 21% coverage. Treat as a signal only."
+    },
+    {
+      "area": "skills",
+      "statement": "Java is the most listed requirement, appearing in 6 postings or 43% of relevant listings.",
+      "postings_behind": 14,
+      "confidence": "Medium",
+      "evidence": "14 relevant postings; skills extracted from 79% of them",
+      "caveat": "Directional: 14 postings, 79% coverage of the relevant pool."
+    },
+    {
+      "area": "skills",
+      "statement": "REST API is requested in 3 postings, representing 21% of relevant listings.",
+      "postings_behind": 14,
+      "confidence": "Medium",
+      "evidence": "14 relevant postings; skills extracted from 79% of them",
+      "caveat": "Directional: 14 postings, 79% coverage of the relevant pool."
+    }
+  ],
+  "recommendations": {
+    "job_title": "Backend Software Engineer",
+    "salary_band": "USD 130,000 - 175,000 per year (middle 50% of 12 postings with usable pay)",
+    "lead_skills": [
+      "Java",
+      "REST API",
+      "C#",
+      "ASP.NET Core"
+    ],
+    "rationale": "Aligning job descriptions with Java and REST API reflects the top market requirements, featured in 43% and 21% of relevant postings respectively."
+  },
+  "hiring_outlook": {
+    "rating": "Hard to fill",
+    "reason": "The market is hard to fill due to low posting volume, with 14 relevant postings across 13 distinct employers."
+  },
+  "run_notes": {
+    "questions_asked": [
+      "What specific engineering field are you hiring for (e.g., Software, Mechanical, Civil)?",
+      "Is there a specific city in Texas you prefer, or is the role remote?",
+      "What level of seniority are you looking for (e.g., Junior, Senior, Lead)?"
+    ],
+    "answers_given": [
+      "Mid-level, about 3-5 years, backend-leaning software engineer. Based in Austin, would also look at Dallas. Hybrid is fine. I have not set a salary range yet - I want the market read before I pick one."
+    ],
+    "postings_fetched": 63,
+    "postings_analysed": 14,
+    "assumptions": [
+      "Targeting Austin, TX as the primary location with Dallas, TX as secondary."
+    ],
+    "warnings": []
+  }
+}

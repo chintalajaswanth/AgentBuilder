@@ -1,0 +1,1654 @@
+{
+  "raw_request": "Engineer, Texas",
+  "request": {
+    "role": "Backend Software Engineer",
+    "location": "Austin, TX",
+    "seniority": "Mid-level",
+    "work_mode": "hybrid",
+    "currency": "",
+    "extra": "Also open to Dallas, TX. Candidate should have 3-5 years of experience."
+  },
+  "clarify_rounds": 1,
+  "qa_log": [
+    {
+      "questions": [
+        "What specific engineering field are you hiring for (e.g., Software, Mechanical, Civil)?",
+        "Is there a specific city in Texas you prefer, or is the role remote?",
+        "What level of seniority are you looking for (e.g., Junior, Senior, Lead)?"
+      ],
+      "answer": "Mid-level, about 3-5 years, backend-leaning software engineer. Based in Austin, would also look at Dallas. Hybrid is fine. I have not set a salary range yet - I want the market read before I pick one.",
+      "vague": false
+    }
+  ],
+  "assumptions": [
+    "Targeting Austin, TX as the primary location with Dallas, TX as secondary."
+  ],
+  "plan": {
+    "title_variants": [
+      "Mid-level Backend Engineer",
+      "Backend Software Engineer",
+      "Backend Developer",
+      "Software Engineer - Backend"
+    ],
+    "location_query": "Austin, TX",
+    "country_code": "us",
+    "currency": "USD",
+    "max_days_old": 30,
+    "target_postings": 60,
+    "rationale": "Austin, TX has a strong tech market with plenty of backend engineering postings. We focus on mid-level job titles with a 30-day window and 60 target postings to gather enough relevant compensation and requirement data."
+  },
+  "postings": [
+    {
+      "id": "5997015107",
+      "title": "Backend Software Engineer",
+      "company": "Self Financial",
+      "location": "Austin, Travis County",
+      "created": "2026-12-10T01:17:09Z",
+      "salary_min": 155000,
+      "salary_max": 180000,
+      "salary_is_predicted": false,
+      "category": "Engineering Jobs",
+      "contract_time": "full_time",
+      "url": "https://www.adzuna.com/details/5997015107?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "6000450672",
+      "title": "Senior Software Engineer (.NET C# and SQL)",
+      "company": "Fathom Management LLC",
+      "location": "Travis Heights, Travis County",
+      "created": "2026-12-11T20:19:08Z",
+      "salary_min": 110000,
+      "salary_max": 120000,
+      "salary_is_predicted": false,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/6000450672?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5999906419",
+      "title": "Staff Software Engineer, Data Platform",
+      "company": "Coinbase",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-11T11:45:38Z",
+      "salary_min": 162457.05,
+      "salary_max": 162457.05,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5999906419?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5999906028",
+      "title": "Software Engineer Full Stack / Backend I (Full Time) - United States",
+      "company": "Cisco",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-11T11:45:30Z",
+      "salary_min": 119234.52,
+      "salary_max": 119234.52,
+      "salary_is_predicted": true,
+      "category": "Engineering Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5999906028?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5999247465",
+      "title": "Staff Software Engineer Java/Backend/AI/Dispute Platform",
+      "company": "Visa",
+      "location": "Austin, Travis County",
+      "created": "2026-12-11T03:19:27Z",
+      "salary_min": 133300,
+      "salary_max": 213400,
+      "salary_is_predicted": false,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5999247465?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5991794359",
+      "title": "Senior Systems Engineer – Angular / Node.js Full-Stack Developer",
+      "company": "Fathom Management LLC",
+      "location": "Travis Heights, Travis County",
+      "created": "2026-12-05T20:17:23Z",
+      "salary_min": 110000,
+      "salary_max": 120000,
+      "salary_is_predicted": false,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5991794359?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5991332221",
+      "title": "Principal Platform Software Engineer- Oracle Health- US citizenship Required",
+      "company": "Oracle",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-05T11:51:02Z",
+      "salary_min": 214299.8,
+      "salary_max": 214299.8,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5991332221?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5991299887",
+      "title": "Senior Lead Software Engineer – Java/Backend",
+      "company": "Charles Schwab",
+      "location": "Bee Cave, Travis County",
+      "created": "2026-12-05T11:11:52Z",
+      "salary_min": 172781.66,
+      "salary_max": 172781.66,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "full_time",
+      "url": "https://www.adzuna.com/land/ad/5991299887?se=nMdH8z_28RGSCe0hnxOY1A&utm_medium=api&utm_source=9186cbc2&v=99B7704A9EDC575E3E070025EE5F6BB236B24D54"
+    },
+    {
+      "id": "5989970620",
+      "title": "Data And AI Solutions Enginer",
+      "company": "Scadea Solutions Inc",
+      "location": "Bee Cave, Travis County",
+      "created": "2026-12-04T15:15:18Z",
+      "salary_min": 105085.6,
+      "salary_max": 105085.6,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/land/ad/5989970620?se=nMdH8z_28RGSCe0hnxOY1A&utm_medium=api&utm_source=9186cbc2&v=4E14FC416701A2EB432019170A326F2401537DE3"
+    },
+    {
+      "id": "5989786559",
+      "title": "Senior Lead Software Engineer - Java/Backend",
+      "company": "Charles Schwab",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-04T11:40:21Z",
+      "salary_min": 186905.98,
+      "salary_max": 186905.98,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5989786559?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5981041105",
+      "title": "Staff Software Engineer, Backend Python",
+      "company": "PayPal",
+      "location": "Austin, Travis County",
+      "created": "2026-11-27T14:19:55Z",
+      "salary_min": 136514.66,
+      "salary_max": 136514.66,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "full_time",
+      "url": "https://www.adzuna.com/details/5981041105?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5980497397",
+      "title": "Sr. Software Engineer – Sustaining Engineering Group (SEG)",
+      "company": "Trend Micro",
+      "location": "Austin, Travis County",
+      "created": "2026-11-27T02:50:46Z",
+      "salary_min": 209506.7,
+      "salary_max": 209506.7,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "full_time",
+      "url": "https://www.adzuna.com/details/5980497397?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5980421498",
+      "title": "Staff Software Engineer – Sustaining Engineering Group (SEG)",
+      "company": "Trend Micro",
+      "location": "Austin, Travis County",
+      "created": "2026-11-27T01:18:13Z",
+      "salary_min": 203286.6,
+      "salary_max": 203286.6,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "full_time",
+      "url": "https://www.adzuna.com/details/5980421498?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5978026926",
+      "title": "Software Engineer, Backend - Device Analytics",
+      "company": "Base Power Company",
+      "location": "Austin, Travis County",
+      "created": "2026-11-25T02:23:47Z",
+      "salary_min": 154443.28,
+      "salary_max": 154443.28,
+      "salary_is_predicted": true,
+      "category": "Engineering Jobs",
+      "contract_time": "full_time",
+      "url": "https://www.adzuna.com/details/5978026926?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5971847751",
+      "title": "Senior Software Engineer, Financial Integrity",
+      "company": "Coinbase",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-11-19T11:40:12Z",
+      "salary_min": 162503.84,
+      "salary_max": 162503.84,
+      "salary_is_predicted": true,
+      "category": "Engineering Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5971847751?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5971749645",
+      "title": "Data Engineer II, JVM",
+      "company": "PlayStation",
+      "location": "Austin, Travis County",
+      "created": "2026-11-19T09:28:15Z",
+      "salary_min": 150100,
+      "salary_max": 225100,
+      "salary_is_predicted": false,
+      "category": "IT Jobs",
+      "contract_time": "full_time",
+      "url": "https://www.adzuna.com/details/5971749645?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5970238195",
+      "title": "Sr. Software Engineer, Falcon NG-SIEM, FrontTier Expansions (Hybrid)",
+      "company": "CrowdStrike",
+      "location": "Austin, Travis County",
+      "created": "2026-11-18T06:53:42Z",
+      "salary_min": 140000,
+      "salary_max": 220000,
+      "salary_is_predicted": false,
+      "category": "Engineering Jobs",
+      "contract_time": "full_time",
+      "url": "https://www.adzuna.com/details/5970238195?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5967006976",
+      "title": "Lead Principal Platform Software Engineer",
+      "company": "Oracle",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-11-15T11:48:05Z",
+      "salary_min": 227492.64,
+      "salary_max": 227492.64,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5967006976?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "6001330260",
+      "title": "Senior Full-Stack AI Product Engineer",
+      "company": "Zipporin",
+      "location": "Austin, Travis County",
+      "created": "2026-12-12T09:19:39Z",
+      "salary_min": 176800,
+      "salary_max": 218400,
+      "salary_is_predicted": false,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/6001330260?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "6000995570",
+      "title": "Staff Software Engineer",
+      "company": "Visa",
+      "location": "Austin, Travis County",
+      "created": "2026-12-12T05:27:52Z",
+      "salary_min": 134500,
+      "salary_max": 214700,
+      "salary_is_predicted": false,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/6000995570?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "6000584463",
+      "title": "Lead Python  DevOps Engineer",
+      "company": "Tek Ninjas",
+      "location": "Austin, Travis County",
+      "created": "2026-12-11T23:09:40Z",
+      "salary_min": 118788,
+      "salary_max": 126152,
+      "salary_is_predicted": false,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/6000584463?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "6000452337",
+      "title": "GPS HST Software Engineer III",
+      "company": "Deloitte",
+      "location": "Travis Heights, Travis County",
+      "created": "2026-12-11T20:19:19Z",
+      "salary_min": 210909.39,
+      "salary_max": 210909.39,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "full_time",
+      "url": "https://www.adzuna.com/details/6000452337?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "6000213565",
+      "title": ".NET Angular Develope(Angular )",
+      "company": "Randstad Digital",
+      "location": "Bee Cave, Travis County",
+      "created": "2026-12-11T15:43:19Z",
+      "salary_min": 62077.3,
+      "salary_max": 62077.3,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/land/ad/6000213565?se=TCub9T_28RGyAZTZeg2tNA&utm_medium=api&utm_source=9186cbc2&v=71CBE40E13C2FAF972028E6E5D213B5A587C5A0B"
+    },
+    {
+      "id": "5999914380",
+      "title": "Senior .NET Developer",
+      "company": "Raas Infotek LLC",
+      "location": "Bee Cave, Travis County",
+      "created": "2026-12-11T11:49:14Z",
+      "salary_min": 106483.33,
+      "salary_max": 106483.33,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/land/ad/5999914380?se=TCub9T_28RGyAZTZeg2tNA&utm_medium=api&utm_source=9186cbc2&v=D0CD6852CFA4601AF74C8C009CBE926B7291AD09"
+    },
+    {
+      "id": "5999562186",
+      "title": "Product Engineer",
+      "company": "Fresno Summit Advisors",
+      "location": "Austin, Travis County",
+      "created": "2026-12-11T07:07:26Z",
+      "salary_min": 200000,
+      "salary_max": 260000,
+      "salary_is_predicted": false,
+      "category": "IT Jobs",
+      "contract_time": "full_time",
+      "url": "https://www.adzuna.com/details/5999562186?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5999249878",
+      "title": "Software Engineer - Sr. Consultant level",
+      "company": "Visa",
+      "location": "Austin, Travis County",
+      "created": "2026-12-11T03:19:53Z",
+      "salary_min": 152200,
+      "salary_max": 243700,
+      "salary_is_predicted": false,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5999249878?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5999249385",
+      "title": "Staff SW Engineer - .NET AI Engineer",
+      "company": "Visa",
+      "location": "Austin, Travis County",
+      "created": "2026-12-11T03:19:48Z",
+      "salary_min": 133300,
+      "salary_max": 213400,
+      "salary_is_predicted": false,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5999249385?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5999249258",
+      "title": "Senior Software Engineer- Product Reliability Engineering",
+      "company": "Visa",
+      "location": "Austin, Travis County",
+      "created": "2026-12-11T03:19:46Z",
+      "salary_min": 157586.31,
+      "salary_max": 157586.31,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5999249258?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5999247675",
+      "title": "Sr. SW AI Engineer",
+      "company": "Visa",
+      "location": "Austin, Travis County",
+      "created": "2026-12-11T03:19:29Z",
+      "salary_min": 110700,
+      "salary_max": 171800,
+      "salary_is_predicted": false,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5999247675?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5998420932",
+      "title": "Python Developer – FastAPI / Kubernetes / Agentic AI",
+      "company": "ASCII Group LLC",
+      "location": "Bee Cave, Travis County",
+      "created": "2026-12-10T15:41:38Z",
+      "salary_min": 89344.86,
+      "salary_max": 89344.86,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/land/ad/5998420932?se=TCub9T_28RGyAZTZeg2tNA&utm_medium=api&utm_source=9186cbc2&v=D0C7F3DC245B5566070347DE955898882B9D2CB8"
+    },
+    {
+      "id": "5998411721",
+      "title": "Sr Engineer, Software",
+      "company": "Apex Systems",
+      "location": "Bee Cave, Travis County",
+      "created": "2026-12-10T15:38:24Z",
+      "salary_min": 117208.43,
+      "salary_max": 117208.43,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/land/ad/5998411721?se=TCub9T_28RGyAZTZeg2tNA&utm_medium=api&utm_source=9186cbc2&v=9587D377BF759E3B245BFB5CB3CA42CA440B8313"
+    },
+    {
+      "id": "5998116782",
+      "title": "Senior Core Infrastructure Engineer",
+      "company": "Oracle",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-10T11:51:05Z",
+      "salary_min": 196589.73,
+      "salary_max": 196589.73,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5998116782?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5998070331",
+      "title": "Fusion Internship Program | Frontier Engineer Track (Agentic/AI)",
+      "company": "Cognizant",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-10T11:41:10Z",
+      "salary_min": 133442.88,
+      "salary_max": 133442.88,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5998070331?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5997231489",
+      "title": "Voice Engineer",
+      "company": "Systems Integration Solutions",
+      "location": "Dessau, Travis County",
+      "created": "2026-12-10T03:53:45Z",
+      "salary_min": 104901.56,
+      "salary_max": 104901.56,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5997231489?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5996995204",
+      "title": "New Business Sales Representative",
+      "company": "Rocket Science Group",
+      "location": "Austin, Travis County",
+      "created": "2026-12-10T00:30:06Z",
+      "salary_min": 103084.12,
+      "salary_max": 103084.12,
+      "salary_is_predicted": true,
+      "category": "Sales Jobs",
+      "contract_time": "full_time",
+      "url": "https://www.adzuna.com/details/5996995204?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5996890207",
+      "title": "Full-Stack Software Engineer",
+      "company": "Shree Narayani Networking Solutions Pvt Ltd",
+      "location": "Dessau, Travis County",
+      "created": "2026-12-09T23:14:02Z",
+      "salary_min": 176156.53,
+      "salary_max": 176156.53,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5996890207?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5996272946",
+      "title": "Confluent Senior Software Engineer II, Secure Compute",
+      "company": "IBM",
+      "location": "Austin, Travis County",
+      "created": "2026-12-09T12:05:44Z",
+      "salary_min": 131000,
+      "salary_max": 245000,
+      "salary_is_predicted": false,
+      "category": "Engineering Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/land/ad/5996272946?se=TCub9T_28RGyAZTZeg2tNA&utm_medium=api&utm_source=9186cbc2&v=94B383DE8325A9C39CCF333A8B7EE119C0489865"
+    },
+    {
+      "id": "5996261307",
+      "title": "Senior Application Software Engineer",
+      "company": "Oracle",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-09T11:51:04Z",
+      "salary_min": 162325.11,
+      "salary_max": 162325.11,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5996261307?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5996261241",
+      "title": "Core Infrastructure Engineer 2",
+      "company": "Oracle",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-09T11:50:59Z",
+      "salary_min": 183715.27,
+      "salary_max": 183715.27,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5996261241?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5996249524",
+      "title": "Full Stack Engineer",
+      "company": "Charles Schwab",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-09T11:41:19Z",
+      "salary_min": 180837.88,
+      "salary_max": 180837.88,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5996249524?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5996233791",
+      "title": "Full Stack .NET/Angular Developer",
+      "company": "Charles Schwab",
+      "location": "Bee Cave, Travis County",
+      "created": "2026-12-09T11:11:00Z",
+      "salary_min": 128992.49,
+      "salary_max": 128992.49,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "full_time",
+      "url": "https://www.adzuna.com/land/ad/5996233791?se=TCub9T_28RGyAZTZeg2tNA&utm_medium=api&utm_source=9186cbc2&v=702571A9E34BE18D77485B74CE525E7DD6F92C69"
+    },
+    {
+      "id": "5995781700",
+      "title": "Staff Agentic AI Engineer, MTS 2",
+      "company": "eBay",
+      "location": "Austin, Travis County",
+      "created": "2026-12-09T04:31:18Z",
+      "salary_min": 136000,
+      "salary_max": 228600,
+      "salary_is_predicted": false,
+      "category": "IT Jobs",
+      "contract_time": "full_time",
+      "url": "https://www.adzuna.com/land/ad/5995781700?se=TCub9T_28RGyAZTZeg2tNA&utm_medium=api&utm_source=9186cbc2&v=6FA01B39378C9CDC66C67BDEE2D05FF65C5EEDEE"
+    },
+    {
+      "id": "5995395252",
+      "title": "Full-Stack Engineer w/ AI",
+      "company": "Shree Narayani Networking Solutions Pvt Ltd",
+      "location": "Dessau, Travis County",
+      "created": "2026-12-08T23:06:55Z",
+      "salary_min": 166720.9,
+      "salary_max": 166720.9,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5995395252?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5994797224",
+      "title": "Marketing Technology Engineer 3",
+      "company": "Oracle",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-08T11:48:57Z",
+      "salary_min": 214520.22,
+      "salary_max": 214520.22,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5994797224?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5994797181",
+      "title": "Senior Software Developer - Healthcare Education Platform",
+      "company": "Oracle",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-08T11:48:55Z",
+      "salary_min": 194017.02,
+      "salary_max": 194017.02,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5994797181?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5994795629",
+      "title": "Senior Golang & Python Backend Engineer",
+      "company": "McAfee, Inc.",
+      "location": "Frisco, Collin County",
+      "created": "2026-12-08T11:47:36Z",
+      "salary_min": 220701.08,
+      "salary_max": 220701.08,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5994795629?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5992874262",
+      "title": "Sr. Software Engineer",
+      "company": "CDK",
+      "location": "Austin, Travis County",
+      "created": "2026-12-06T23:13:00Z",
+      "salary_min": 155326.6,
+      "salary_max": 155326.6,
+      "salary_is_predicted": true,
+      "category": "Engineering Jobs",
+      "contract_time": "full_time",
+      "url": "https://www.adzuna.com/details/5992874262?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5992220861",
+      "title": "Software Development Engineer II, System Health",
+      "company": "Amazon",
+      "location": "Austin, Travis County",
+      "created": "2026-12-06T05:17:45Z",
+      "salary_min": 143700,
+      "salary_max": 194400,
+      "salary_is_predicted": false,
+      "category": "IT Jobs",
+      "contract_time": "full_time",
+      "url": "https://www.adzuna.com/land/ad/5992220861?se=TCub9T_28RGyAZTZeg2tNA&utm_medium=api&utm_source=9186cbc2&v=E40624D8F9D4C768A4C59FCEA94067A7F953E63B"
+    },
+    {
+      "id": "5992197388",
+      "title": "AI Software Engineer II (Credit)",
+      "company": "NCC/ProMax",
+      "location": "Balcones, Travis County",
+      "created": "2026-12-06T05:13:27Z",
+      "salary_min": 151811.53,
+      "salary_max": 151811.53,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "full_time",
+      "url": "https://www.adzuna.com/details/5992197388?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5991316826",
+      "title": "Senior Java/SpringBoot Developer",
+      "company": "Cognizant",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-05T11:39:35Z",
+      "salary_min": 135378.55,
+      "salary_max": 135378.55,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5991316826?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5990607786",
+      "title": "AI Developer",
+      "company": "WhiteWater Midstream",
+      "location": "Austin, Travis County",
+      "created": "2026-12-05T01:08:00Z",
+      "salary_min": 92409.2,
+      "salary_max": 92409.2,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "full_time",
+      "url": "https://www.adzuna.com/details/5990607786?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5990439424",
+      "title": "Software Engineer - Front End/UI - JS-",
+      "company": "Shree Narayani Networking Solutions Pvt Ltd",
+      "location": "Dessau, Travis County",
+      "created": "2026-12-04T23:03:46Z",
+      "salary_min": 148104.6,
+      "salary_max": 148104.6,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5990439424?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5990439433",
+      "title": "Software Engineer - Front End/UI -",
+      "company": "Nexiva Inc",
+      "location": "Dessau, Travis County",
+      "created": "2026-12-04T23:03:46Z",
+      "salary_min": 113856.54,
+      "salary_max": 113856.54,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5990439433?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5990236856",
+      "title": "Frontend Architect",
+      "company": "Molex",
+      "location": "Travis Heights, Travis County",
+      "created": "2026-12-04T20:14:27Z",
+      "salary_min": 210096.75,
+      "salary_max": 210096.75,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "full_time",
+      "url": "https://www.adzuna.com/details/5990236856?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5990088318",
+      "title": "AI Software Engineer II (Credit)",
+      "company": "NCC/ProMax",
+      "location": "Austin, Travis County",
+      "created": "2026-12-04T19:29:57Z",
+      "salary_min": 134065.11,
+      "salary_max": 134065.11,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5990088318?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5990071603",
+      "title": "Test Automation Engineer – Java Backend, REST API | Onsite - 72014",
+      "company": "PRIMUS Global Services Inc.",
+      "location": "Bee Cave, Travis County",
+      "created": "2026-12-04T19:15:28Z",
+      "salary_min": 82370.46,
+      "salary_max": 82370.46,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/land/ad/5990071603?se=TCub9T_28RGyAZTZeg2tNA&utm_medium=api&utm_source=9186cbc2&v=2AEAAD30E9FA1F690939DD5EEE278EB510BE2E98"
+    },
+    {
+      "id": "5989981267",
+      "title": "Sr. AI/ML Engineer (Ex- Apple)",
+      "company": "Aivanta Tech Inc",
+      "location": "Bee Cave, Travis County",
+      "created": "2026-12-04T15:19:10Z",
+      "salary_min": 116519.89,
+      "salary_max": 116519.89,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/land/ad/5989981267?se=TCub9T_28RGyAZTZeg2tNA&utm_medium=api&utm_source=9186cbc2&v=9422994EA481E4B1A775424310594FFC62F9563D"
+    },
+    {
+      "id": "5989972318",
+      "title": "Full Stack Software Engineer - AI @ Austin, TX",
+      "company": "VBEST Software Inc",
+      "location": "Bee Cave, Travis County",
+      "created": "2026-12-04T15:15:45Z",
+      "salary_min": 104948.49,
+      "salary_max": 104948.49,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/land/ad/5989972318?se=TCub9T_28RGyAZTZeg2tNA&utm_medium=api&utm_source=9186cbc2&v=0EE534083602471584BA0E3749A6D2D221F8DBAE"
+    },
+    {
+      "id": "5989970169",
+      "title": "Senior Java Developer",
+      "company": "Judge Group, Inc.",
+      "location": "Bee Cave, Travis County",
+      "created": "2026-12-04T15:15:06Z",
+      "salary_min": 121980.04,
+      "salary_max": 121980.04,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/land/ad/5989970169?se=TCub9T_28RGyAZTZeg2tNA&utm_medium=api&utm_source=9186cbc2&v=C1EEDFCF6CB010D3BDCAA0ABF7A11421603E3752"
+    },
+    {
+      "id": "5989799521",
+      "title": "Confluent - Staff Software Engineer",
+      "company": "IBM",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-04T11:49:08Z",
+      "salary_min": 314685.34,
+      "salary_max": 314685.34,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5989799521?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5989799401",
+      "title": "Senior Java API Lead - IT technical specialist",
+      "company": "Huntington National Bank",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-04T11:49:01Z",
+      "salary_min": 131059.57,
+      "salary_max": 131059.57,
+      "salary_is_predicted": true,
+      "category": "IT Jobs",
+      "contract_time": "",
+      "url": "https://www.adzuna.com/details/5989799401?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5989718421",
+      "title": "Full‑Stack Software Developer (FC-50024371)",
+      "company": "Cirrus Logic",
+      "location": "Austin, Travis County",
+      "created": "2026-12-04T10:05:13Z",
+      "salary_min": 101888.01,
+      "salary_max": 101888.01,
+      "salary_is_predicted": true,
+      "category": "Engineering Jobs",
+      "contract_time": "full_time",
+      "url": "https://www.adzuna.com/details/5989718421?utm_medium=api&utm_source=9186cbc2"
+    },
+    {
+      "id": "5989187016",
+      "title": "Senior Oracle Engineer",
+      "company": "SSG",
+      "location": "Travis Heights, Travis County",
+      "created": "2026-12-04T01:37:42Z",
+      "salary_min": 85389,
+      "salary_max": 116975,
+      "salary_is_predicted": false,
+      "category": "IT Jobs",
+      "contract_time": "full_time",
+      "url": "https://www.adzuna.com/details/5989187016?utm_medium=api&utm_source=9186cbc2"
+    }
+  ],
+  "batch_findings": [
+    {
+      "findings": [
+        {
+          "posting_id": "5997015107",
+          "relevant": true,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Self Financial"
+        },
+        {
+          "posting_id": "6000450672",
+          "relevant": true,
+          "skills": [
+            "C#",
+            ".NET",
+            ".NET Core",
+            "ASP.NET Core",
+            "SQL Server",
+            "T-SQL",
+            "Entity Framework"
+          ],
+          "pay_period": "annual",
+          "pay_currency": "USD",
+          "employer": "Fathom Management LLC"
+        },
+        {
+          "posting_id": "5999906419",
+          "relevant": false,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Coinbase"
+        },
+        {
+          "posting_id": "5999906028",
+          "relevant": true,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Cisco"
+        },
+        {
+          "posting_id": "5999247465",
+          "relevant": true,
+          "skills": [
+            "Java"
+          ],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Visa"
+        },
+        {
+          "posting_id": "5991794359",
+          "relevant": false,
+          "skills": [
+            "Angular",
+            "Node.js"
+          ],
+          "pay_period": "annual",
+          "pay_currency": "USD",
+          "employer": "Fathom Management LLC"
+        },
+        {
+          "posting_id": "5991332221",
+          "relevant": false,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Oracle"
+        },
+        {
+          "posting_id": "5991299887",
+          "relevant": true,
+          "skills": [
+            "Java"
+          ],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Charles Schwab"
+        },
+        {
+          "posting_id": "5989970620",
+          "relevant": false,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Scadea Solutions Inc"
+        },
+        {
+          "posting_id": "5989786559",
+          "relevant": true,
+          "skills": [
+            "Java"
+          ],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Charles Schwab"
+        },
+        {
+          "posting_id": "5981041105",
+          "relevant": true,
+          "skills": [
+            "Python"
+          ],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "PayPal"
+        },
+        {
+          "posting_id": "5980497397",
+          "relevant": false,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Trend Micro"
+        },
+        {
+          "posting_id": "5980421498",
+          "relevant": false,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Trend Micro"
+        },
+        {
+          "posting_id": "5978026926",
+          "relevant": true,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Base Power Company"
+        },
+        {
+          "posting_id": "5971847751",
+          "relevant": false,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Coinbase"
+        },
+        {
+          "posting_id": "5971749645",
+          "relevant": false,
+          "skills": [
+            "JVM"
+          ],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "PlayStation"
+        },
+        {
+          "posting_id": "5970238195",
+          "relevant": false,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "CrowdStrike"
+        },
+        {
+          "posting_id": "5967006976",
+          "relevant": false,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Oracle"
+        },
+        {
+          "posting_id": "6001330260",
+          "relevant": false,
+          "skills": [
+            "Next.js",
+            "TypeScript",
+            "Python"
+          ],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Zipporin"
+        },
+        {
+          "posting_id": "6000995570",
+          "relevant": false,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Visa"
+        },
+        {
+          "posting_id": "6000584463",
+          "relevant": false,
+          "skills": [
+            "Python",
+            "REST API",
+            "Kubernetes"
+          ],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Tek Ninjas"
+        },
+        {
+          "posting_id": "6000452337",
+          "relevant": false,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Deloitte"
+        },
+        {
+          "posting_id": "6000213565",
+          "relevant": false,
+          "skills": [
+            ".NET",
+            "Angular",
+            "C#"
+          ],
+          "pay_period": "hourly",
+          "pay_currency": "USD",
+          "employer": "Randstad Digital"
+        },
+        {
+          "posting_id": "5999914380",
+          "relevant": true,
+          "skills": [
+            "C#",
+            ".NET Core",
+            ".NET 6",
+            "ASP.NET Core",
+            "REST API",
+            "Microservices"
+          ],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Raas Infotek LLC"
+        },
+        {
+          "posting_id": "5999562186",
+          "relevant": false,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Fresno Summit Advisors"
+        },
+        {
+          "posting_id": "5999249878",
+          "relevant": false,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Visa"
+        },
+        {
+          "posting_id": "5999249385",
+          "relevant": false,
+          "skills": [
+            ".NET"
+          ],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Visa"
+        },
+        {
+          "posting_id": "5999249258",
+          "relevant": false,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Visa"
+        },
+        {
+          "posting_id": "5999247675",
+          "relevant": false,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Visa"
+        },
+        {
+          "posting_id": "5998420932",
+          "relevant": true,
+          "skills": [
+            "Python",
+            "FastAPI",
+            "REST API",
+            "Kubernetes"
+          ],
+          "pay_period": "hourly",
+          "pay_currency": "USD",
+          "employer": "ASCII Group LLC"
+        },
+        {
+          "posting_id": "5998411721",
+          "relevant": false,
+          "skills": [
+            "C#",
+            ".NET"
+          ],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Apex Systems"
+        },
+        {
+          "posting_id": "5998116782",
+          "relevant": false,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Oracle"
+        },
+        {
+          "posting_id": "5998070331",
+          "relevant": false,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Cognizant"
+        },
+        {
+          "posting_id": "5997231489",
+          "relevant": false,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Systems Integration Solutions"
+        },
+        {
+          "posting_id": "5996995204",
+          "relevant": false,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Rocket Science Group"
+        },
+        {
+          "posting_id": "5996890207",
+          "relevant": false,
+          "skills": [
+            "Angular",
+            "TypeScript"
+          ],
+          "pay_period": "hourly",
+          "pay_currency": "USD",
+          "employer": "Shree Narayani Networking Solutions Pvt Ltd"
+        },
+        {
+          "posting_id": "5996272946",
+          "relevant": false,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "IBM"
+        },
+        {
+          "posting_id": "5996261307",
+          "relevant": false,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Oracle"
+        },
+        {
+          "posting_id": "5996261241",
+          "relevant": false,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Oracle"
+        },
+        {
+          "posting_id": "5996249524",
+          "relevant": false,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Charles Schwab"
+        }
+      ],
+      "skill_aliases": [
+        {
+          "canonical": "REST API",
+          "variants": [
+            "REST APIs"
+          ]
+        },
+        {
+          "canonical": "SQL Server",
+          "variants": [
+            "SQL Development"
+          ]
+        }
+      ]
+    },
+    {
+      "findings": [
+        {
+          "posting_id": "5996233791",
+          "relevant": false,
+          "skills": [
+            ".NET",
+            "Angular"
+          ],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Charles Schwab"
+        },
+        {
+          "posting_id": "5995781700",
+          "relevant": false,
+          "skills": [
+            "Artificial Intelligence"
+          ],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "eBay"
+        },
+        {
+          "posting_id": "5995395252",
+          "relevant": false,
+          "skills": [
+            "Java",
+            "React",
+            "Large Language Models"
+          ],
+          "pay_period": "hourly",
+          "pay_currency": "USD",
+          "employer": "Shree Narayani Networking Solutions Pvt Ltd"
+        },
+        {
+          "posting_id": "5994797224",
+          "relevant": false,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Oracle"
+        },
+        {
+          "posting_id": "5994797181",
+          "relevant": true,
+          "skills": [
+            "Authentication"
+          ],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Oracle"
+        },
+        {
+          "posting_id": "5994795629",
+          "relevant": false,
+          "skills": [
+            "Go",
+            "Python",
+            "Microservices",
+            "REST API",
+            "Cloud Computing",
+            "Distributed Systems"
+          ],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "McAfee, Inc."
+        },
+        {
+          "posting_id": "5992874262",
+          "relevant": false,
+          "skills": [
+            "SaaS"
+          ],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "CDK"
+        },
+        {
+          "posting_id": "5992220861",
+          "relevant": false,
+          "skills": [
+            "Artificial Intelligence"
+          ],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Amazon"
+        },
+        {
+          "posting_id": "5992197388",
+          "relevant": false,
+          "skills": [
+            "Artificial Intelligence"
+          ],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "NCC/ProMax"
+        },
+        {
+          "posting_id": "5991316826",
+          "relevant": true,
+          "skills": [
+            "Java",
+            "Spring Boot",
+            "DevOps"
+          ],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Cognizant"
+        },
+        {
+          "posting_id": "5990607786",
+          "relevant": false,
+          "skills": [
+            "AWS",
+            "Azure",
+            "Microsoft Teams",
+            "Microsoft 365 Copilot",
+            "Artificial Intelligence"
+          ],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "WhiteWater Midstream"
+        },
+        {
+          "posting_id": "5990439424",
+          "relevant": false,
+          "skills": [
+            "Angular",
+            "TypeScript",
+            "JavaScript"
+          ],
+          "pay_period": "hourly",
+          "pay_currency": "USD",
+          "employer": "Shree Narayani Networking Solutions Pvt Ltd"
+        },
+        {
+          "posting_id": "5990439433",
+          "relevant": false,
+          "skills": [
+            "Angular",
+            "TypeScript",
+            "JavaScript"
+          ],
+          "pay_period": "hourly",
+          "pay_currency": "USD",
+          "employer": "Nexiva Inc"
+        },
+        {
+          "posting_id": "5990236856",
+          "relevant": false,
+          "skills": [
+            "JavaScript",
+            "Microsoft Power Platform"
+          ],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Molex"
+        },
+        {
+          "posting_id": "5990088318",
+          "relevant": false,
+          "skills": [
+            "Artificial Intelligence"
+          ],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "NCC/ProMax"
+        },
+        {
+          "posting_id": "5990071603",
+          "relevant": false,
+          "skills": [
+            "Java",
+            "REST API"
+          ],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "PRIMUS Global Services Inc."
+        },
+        {
+          "posting_id": "5989981267",
+          "relevant": false,
+          "skills": [
+            "Machine Learning",
+            "Artificial Intelligence"
+          ],
+          "pay_period": "hourly",
+          "pay_currency": "USD",
+          "employer": "Aivanta Tech Inc"
+        },
+        {
+          "posting_id": "5989972318",
+          "relevant": false,
+          "skills": [
+            "Java",
+            "React",
+            "Large Language Models"
+          ],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "VBEST Software Inc"
+        },
+        {
+          "posting_id": "5989970169",
+          "relevant": true,
+          "skills": [
+            "Java"
+          ],
+          "pay_period": "hourly",
+          "pay_currency": "USD",
+          "employer": "Judge Group, Inc."
+        },
+        {
+          "posting_id": "5989799521",
+          "relevant": false,
+          "skills": [
+            "Artificial Intelligence"
+          ],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "IBM"
+        },
+        {
+          "posting_id": "5989799401",
+          "relevant": true,
+          "skills": [
+            "Java",
+            "REST API"
+          ],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Huntington National Bank"
+        },
+        {
+          "posting_id": "5989718421",
+          "relevant": false,
+          "skills": [],
+          "pay_period": "unknown",
+          "pay_currency": "",
+          "employer": "Cirrus Logic"
+        },
+        {
+          "posting_id": "5989187016",
+          "relevant": false,
+          "skills": [
+            "Oracle Database"
+          ],
+          "pay_period": "annual",
+          "pay_currency": "USD",
+          "employer": "SSG"
+        }
+      ],
+      "skill_aliases": [
+        {
+          "canonical": "Spring Boot",
+          "variants": [
+            "SpringBoot"
+          ]
+        },
+        {
+          "canonical": "Go",
+          "variants": [
+            "Golang"
+          ]
+        }
+      ]
+    }
+  ],
+  "analysis": {
+    "role": "Backend Software Engineer",
+    "location": "Austin, TX",
+    "demand": {
+      "postings_fetched": 63,
+      "postings_relevant": 14,
+      "relevance_share": 0.222,
+      "median_age_days": 5.5,
+      "share_last_7_days": 0.643,
+      "distinct_employers": 13,
+      "top_employers": [
+        {
+          "name": "Charles Schwab",
+          "postings": 2
+        },
+        {
+          "name": "Self Financial",
+          "postings": 1
+        },
+        {
+          "name": "Fathom Management LLC",
+          "postings": 1
+        },
+        {
+          "name": "Cisco",
+          "postings": 1
+        },
+        {
+          "name": "Visa",
+          "postings": 1
+        }
+      ],
+      "top5_share": 0.429,
+      "search_window_days": 30,
+      "broaden_rounds": 0
+    },
+    "pay": {
+      "currency": "USD",
+      "period": "annual",
+      "postings_with_usable_pay": 12,
+      "disclosure_share": 0.214,
+      "predicted_share": 0.643,
+      "used_predicted_values": true,
+      "median": 145478.97,
+      "p25": 128103.30750000001,
+      "p75": 172923.745,
+      "lowest": 106483.33,
+      "highest": 194017.02,
+      "excluded_other_currency": 0,
+      "excluded_unusable": 2,
+      "note": "Only 3 postings disclose pay, so the band includes 9 Adzuna-predicted values."
+    },
+    "skills": [
+      {
+        "skill": "Java",
+        "postings": 6,
+        "share": 0.429
+      },
+      {
+        "skill": "REST API",
+        "postings": 3,
+        "share": 0.214
+      },
+      {
+        "skill": "C#",
+        "postings": 2,
+        "share": 0.143
+      },
+      {
+        "skill": "ASP.NET Core",
+        "postings": 2,
+        "share": 0.143
+      },
+      {
+        "skill": ".NET Core",
+        "postings": 2,
+        "share": 0.143
+      },
+      {
+        "skill": "Python",
+        "postings": 2,
+        "share": 0.143
+      },
+      {
+        "skill": ".NET",
+        "postings": 1,
+        "share": 0.071
+      },
+      {
+        "skill": "Entity Framework",
+        "postings": 1,
+        "share": 0.071
+      },
+      {
+        "skill": "T-SQL",
+        "postings": 1,
+        "share": 0.071
+      },
+      {
+        "skill": "SQL Server",
+        "postings": 1,
+        "share": 0.071
+      },
+      {
+        "skill": ".NET 6",
+        "postings": 1,
+        "share": 0.071
+      },
+      {
+        "skill": "Microservices",
+        "postings": 1,
+        "share": 0.071
+      },
+      {
+        "skill": "kubernetes",
+        "postings": 1,
+        "share": 0.071
+      },
+      {
+        "skill": "FastAPI",
+        "postings": 1,
+        "share": 0.071
+      },
+      {
+        "skill": "Authentication",
+        "postings": 1,
+        "share": 0.071
+      }
+    ],
+    "skills_coverage": 0.786
+  },
+  "warnings": []
+}
