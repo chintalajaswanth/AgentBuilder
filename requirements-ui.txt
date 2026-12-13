@@ -1,4 +1,0 @@
-# Optional web UI (not required by the assessment core).
-# Install with:  pip install -r requirements-ui.txt
-# Run with:      python -m streamlit run ui/app.py
-streamlit==1.40.2
