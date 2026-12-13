@@ -52,6 +52,19 @@ Each run writes three files into the `--out` directory:
 
 The two runs in `samples/` are produced by the two commands above.
 
+## Optional web UI
+
+A small Streamlit dashboard renders the two sample runs (no API calls, no credits)
+and can also run a fresh request live, including the clarifying pause.
+
+```bash
+pip install -r requirements-ui.txt
+python -m streamlit run ui/app.py
+```
+
+Then open http://localhost:8501. Browsing the sample runs costs nothing; the
+"Live run" tab drives the same graph and therefore the same APIs.
+
 ## The graph
 
 ```
@@ -152,6 +165,7 @@ scout/prompts.py        the prompts
 scout/nodes.py          the nodes and the routing functions
 scout/graph.py          the StateGraph and checkpointer
 scout/render.py         JSON and Markdown output
+ui/app.py               optional Streamlit dashboard (sample runs + live run)
 tests/                  no-key tests for the core and the nodes
 samples/                two runs: one clear request, one ambiguous, each with a trace.json
 ```
